@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Dashboard</title>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+<div th:replace="~{fragments/header :: header}"></div>
+
+<div class="container">
+    <h1>Admin Dashboard</h1>
+
+    <div class="dashboard-card">
+        <h2>Tổng doanh thu</h2>
+        <p class="revenue" th:text="${#numbers.formatDecimal(totalRevenue, 0, 'COMMA', 0, 'POINT')} + ' VNĐ'"></p>
+    </div>
+
+    <h2>Top 5 sản phẩm bán chạy</h2>
+    <table>
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>Tên sản phẩm</th>
+                <th>Hình ảnh</th>
+                <th>Số lượng đã bán</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr th:each="p : ${topProducts}">
+                <td th:text="${p.productId}"></td>
+                <td th:text="${p.productName}"></td>
+                <td><img th:src="${p.imageUrl}" width="50" onerror="this.src='https://via.placeholder.com/50'"></td>
+                <td th:text="${p.totalSold}"></td>
+            </tr>
+            <tr th:if="${#lists.isEmpty(topProducts)}">
+                <td colspan="4">Chưa có dữ liệu</td>
+            </tr>
+        </tbody>
+    </table>
+</div>
+
+<div th:replace="~{fragments/footer :: footer}"></div>
+</body>
+</html>

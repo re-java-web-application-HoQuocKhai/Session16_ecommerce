@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Chi tiết đơn hàng</title>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+<div th:replace="~{fragments/header :: header}"></div>
+
+<div class="container">
+    <h1 th:text="'Chi tiết đơn hàng #' + ${order.id}"></h1>
+
+    <p th:text="'Ngày đặt: ' + ${#temporals.format(order.orderDate, 'dd/MM/yyyy HH:mm')}"></p>
+    <p th:text="'Trạng thái: ' + ${order.status}"></p>
+    <p th:text="'Người nhận: ' + ${order.shippingName}"></p>
+    <p th:text="'SĐT: ' + ${order.shippingPhone}"></p>
+    <p th:text="'Địa chỉ: ' + ${order.shippingAddress}"></p>
+
+    <table>
+        <thead>
+            <tr>
+                <th>Sản phẩm</th>
+                <th>Đơn giá</th>
+                <th>Số lượng</th>
+                <th>Thành tiền</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr th:each="detail : ${order.orderDetails}">
+                <td th:text="${detail.product.name}"></td>
+                <td th:text="${#numbers.formatDecimal(detail.unitPrice, 0, 'COMMA', 0, 'POINT')} + ' VNĐ'"></td>
+                <td th:text="${detail.quantity}"></td>
+                <td th:text="${#numbers.formatDecimal(detail.unitPrice * detail.quantity, 0, 'COMMA', 0, 'POINT')} + ' VNĐ'"></td>
+            </tr>
+        </tbody>
+    </table>
+
+    <h3 th:text="'Tổng cộng: ' + ${#numbers.formatDecimal(order.totalAmount, 0, 'COMMA', 0, 'POINT')} + ' VNĐ'"></h3>
+    <a href="/order/history">Quay lại</a>
+</div>
+
+<div th:replace="~{fragments/footer :: footer}"></div>
+</body>
+</html>

@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title th:text="${product.name}">Chi tiết sản phẩm</title>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+<div th:replace="~{fragments/header :: header}"></div>
+
+<div class="container">
+    <div class="product-detail">
+        <img th:src="${product.imageUrl}" th:alt="${product.name}" onerror="this.src='https://via.placeholder.com/400'">
+        <div class="product-info">
+            <h1 th:text="${product.name}"></h1>
+            <p class="price" th:text="${#numbers.formatDecimal(product.price, 0, 'COMMA', 0, 'POINT')} + ' VNĐ'"></p>
+            <p th:text="'Danh mục: ' + ${product.category?.name}"></p>
+            <p th:text="'Tồn kho: ' + ${product.stockQuantity}"></p>
+            <p th:text="${product.description}"></p>
+            <form th:action="@{/cart/add}" method="post">
+                <input type="hidden" name="productId" th:value="${product.id}">
+                <label>Số lượng:</label>
+                <input type="number" name="quantity" value="1" min="1">
+                <button type="submit">Thêm vào giỏ hàng</button>
+            </form>
+        </div>
+    </div>
+</div>
+
+<div th:replace="~{fragments/footer :: footer}"></div>
+</body>
+</html>

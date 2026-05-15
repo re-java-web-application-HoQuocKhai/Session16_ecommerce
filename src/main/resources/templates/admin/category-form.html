@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Danh mục</title>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+<div th:replace="~{fragments/header :: header}"></div>
+
+<div class="container">
+    <h1 th:text="${category.id != null ? 'Sửa danh mục' : 'Thêm danh mục mới'}"></h1>
+
+    <form th:action="${category.id != null ? '/admin/categories/' + category.id : '/admin/categories'}"
+          method="post" class="form">
+        <div class="form-group">
+            <label>Tên danh mục:</label>
+            <input type="text" name="name" th:value="${category.name}" required>
+        </div>
+        <div class="form-group">
+            <label>Mô tả:</label>
+            <textarea name="description" th:text="${category.description}"></textarea>
+        </div>
+        <button type="submit">Lưu</button>
+        <a href="/admin/categories">Hủy</a>
+    </form>
+</div>
+
+<div th:replace="~{fragments/footer :: footer}"></div>
+</body>
+</html>

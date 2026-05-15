@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Giỏ hàng</title>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+<div th:replace="~{fragments/header :: header}"></div>
+
+<div class="container">
+    <h1>Giỏ hàng</h1>
+
+    <div th:if="${error}" class="alert-error" th:text="${error}"></div>
+    <div th:if="${success}" class="alert-success" th:text="${success}"></div>
+
+    <div th:if="${cart.isEmpty()}">
+        <p>Giỏ hàng trống.</p>
+        <a href="/products">Tiếp tục mua sắm</a>
+    </div>
+
+    <div th:unless="${cart.isEmpty()}">
+        <table>
+            <thead>
+                <tr>
+                    <th>Hình ảnh</th>
+                    <th>Sản phẩm</th>
+                    <th>Đơn giá</th>
+                    <th>Số lượng</th>
+                    <th>Thành tiền</th>
+                    <th>Hành động</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr th:each="item : ${cart.cartItems}">
+                    <td><img th:src="${item.imageUrl}" width="60" onerror="this.src='https://via.placeholder.com/60'"></td>
+                    <td th:text="${item.productName}"></td>
+                    <td th:text="${#numbers.formatDecimal(item.unitPrice, 0, 'COMMA', 0, 'POINT')} + ' VNĐ'"></td>
+                    <td>
+                        <form th:action="@{/cart/update}" method="post" style="display:inline;">
+                            <input type="hidden" name="productId" th:value="${item.productId}">
+                            <input type="number" name="quantity" th:value="${item.quantity}" min="1" style="width:60px;">
+                            <button type="submit">Cập nhật</button>
+                        </form>
+                    </td>
+                    <td th:text="${#numbers.formatDecimal(item.subtotal, 0, 'COMMA', 0, 'POINT')} + ' VNĐ'"></td>
+                    <td>
+                        <form th:action="@{/cart/remove/{id}(id=${item.productId})}" method="post">
+                            <button type="submit">Xóa</button>
+                        </form>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+
+        <div class="cart-total">
+            <h3 th:text="'Tổng cộng: ' + ${#numbers.formatDecimal(cart.totalAmount, 0, 'COMMA', 0, 'POINT')} + ' VNĐ'"></h3>
+            <a href="/cart/checkout" class="btn">Thanh toán</a>
+        </div>
+    </div>
+</div>
+
+<div th:replace="~{fragments/footer :: footer}"></div>
+</body>
+</html>
